@@ -1,3 +1,5 @@
+## 例1
+
 stdin
 ```
 5
@@ -20,3 +22,35 @@ stdout
 ```
 5 [1, 2, 3, 2, 1]
 ```
+
+## 例2
+stdin
+```
+8
+1 2
+2 3
+2 4
+2 5
+4 7
+5 6
+6 8
+```
+
+```python
+import sys
+read = sys.stdin.buffer.read
+readline = sys.stdin.buffer.readline
+readlines = sys.stdin.buffer.readlines
+
+N = int(readline())
+m = map(int,read().split())
+AB = list(zip(m,m))
+
+print(N, AB)
+```
+
+stdout
+```
+8 [(1, 2), (2, 3), (2, 4), (2, 5), (4, 7), (5, 6), (6, 8)]
+```
+
