@@ -1,5 +1,4 @@
 ```python
-
 class UnionFind():
     def __init__(self, n):
         self.n = n
@@ -47,6 +46,12 @@ class UnionFind():
     def __str__(self):
         return '\n'.join('{}: {}'.format(r, self.members(r)) for r in self.roots())
 ```
+* `union(x, y)` xとyはつながっている
+* `size(x)` xとつながっているメンバーの数（自分を含む）
+* `same(x, y)` xとyがつながっているか
+* `members(x)` xとつながっているメンバーのlist
+* `group_count` グループ数
+
 
 ### 使用例
 https://atcoder.jp/contests/abc157/submissions/10471084
