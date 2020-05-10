@@ -1,6 +1,8 @@
 ## ダブリング
 [ABC167-D](https://atcoder.jp/contests/abc167/tasks/abc167_d)
 
+D[i][n]: ある状態nの2^i個次の状態
+
 ```python
 import math
 
