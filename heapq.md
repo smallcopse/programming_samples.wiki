@@ -8,7 +8,7 @@ a = heapq.heappop(A) # 最小値が返される
 heapq.heappush(A, 5)
 ```
 
-要素を削除したいとき用
+最小値以外の要素を削除したいとき用
 ```python
 import heapq
 
