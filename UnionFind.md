@@ -51,7 +51,8 @@ class UnionFind():
 * `same(x, y)` xとyがつながっているか
 * `members(x)` xとつながっているメンバーのlist
 * `group_count` グループ数
-
+* `parents[x]` xの親。負の数の場合、xが属するグループのメンバーの数を表す。
 
 ### 使用例
-https://atcoder.jp/contests/abc157/submissions/10471084
+* https://atcoder.jp/contests/abc157/submissions/10471084
+* https://atcoder.jp/contests/abc177/submissions/16334956
