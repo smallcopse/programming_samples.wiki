@@ -78,3 +78,54 @@ public class CidrChecker {
     }
 }
 ```
+
+```java
+import java.net.InetAddress;
+import java.net.UnknownHostException;
+import java.util.Arrays;
+import org.apache.commons.net.util.SubnetUtils;
+
+public class CIDRChecker {
+
+  public static boolean isInRange(String cidr, String ipAddress) throws UnknownHostException {
+    InetAddress inetAddress = InetAddress.getByName(ipAddress);
+    SubnetUtils subnetUtils = new SubnetUtils(cidr);
+    return subnetUtils.getInfo().isInRange(inetAddress.getHostAddress());
+  }
+
+  public static boolean isInRangeIPv6(String cidr, String ipAddress) throws UnknownHostException {
+    InetAddress inetAddress = InetAddress.getByName(ipAddress);
+    String[] cidrParts = cidr.split("/");
+    int prefixLength = Integer.parseInt(cidrParts[1]);
+    byte[] networkBytes = Arrays.copyOf(inetAddress.getAddress(), inetAddress.getAddress().length);
+    for (int i = 0; i < prefixLength / 8; i++) {
+      networkBytes[i] &= cidrParts[0].getBytes()[i];
+    }
+    if (prefixLength % 8 != 0) {
+      int remainingBits = 8 - prefixLength % 8;
+      byte mask = (byte) (0xFF << remainingBits);
+      networkBytes[prefixLength / 8] &= mask;
+    }
+    byte[] networkAddress = InetAddress.getByName(cidrParts[0]).getAddress();
+    return Arrays.equals(networkBytes, networkAddress);
+  }
+
+  public static void main(String[] args) throws UnknownHostException {
+    String cidr = "192.168.1.0/24";
+    String ipAddress = "192.168.1.100";
+    if (isInRange(cidr, ipAddress)) {
+      System.out.println(ipAddress + " is in range " + cidr);
+    } else {
+      System.out.println(ipAddress + " is not in range " + cidr);
+    }
+
+    cidr = "2001:db8:abcd:0012::0/64";
+    ipAddress = "2001:db8:abcd:0012::1234";
+    if (isInRangeIPv6(cidr, ipAddress)) {
+      System.out.println(ipAddress + " is in range " + cidr);
+    } else {
+      System.out.println(ipAddress + " is not in range " + cidr);
+    }
+  }
+}
+```
